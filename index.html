@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OOP Mastery Quiz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- PARTICLES BACKGROUND -->
+  <canvas id="particles-canvas"></canvas>
+
+  <!-- ===================== WELCOME SCREEN ===================== -->
+  <div id="welcome-screen" class="screen active">
+    <div class="welcome-inner">
+      <div class="logo-badge">
+        <span class="badge-lang cpp">C++</span>
+        <span class="badge-sep">×</span>
+        <span class="badge-lang java">Java</span>
+      </div>
+      <h1 class="welcome-title">
+        <span class="title-line">OOP</span>
+        <span class="title-line accent">Mastery</span>
+        <span class="title-line">Quiz</span>
+      </h1>
+      <p class="welcome-sub">50 code-based questions · Object-Oriented Programming</p>
+
+      <div class="stats-row">
+        <div class="stat-card">
+          <span class="stat-number">50</span>
+          <span class="stat-label">Questions</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number">90</span>
+          <span class="stat-label">Minutes</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number">+1</span>
+          <span class="stat-label">Correct</span>
+        </div>
+        <div class="stat-card negative">
+          <span class="stat-number">−¼</span>
+          <span class="stat-label">Wrong</span>
+        </div>
+      </div>
+
+      <div class="topics-grid">
+        <div class="topic-pill">Constructors &amp; Destructors</div>
+        <div class="topic-pill">Inheritance</div>
+        <div class="topic-pill">Polymorphism</div>
+        <div class="topic-pill">Virtual Functions</div>
+        <div class="topic-pill">Abstract Classes</div>
+        <div class="topic-pill">Exception Handling</div>
+        <div class="topic-pill">Static Members</div>
+        <div class="topic-pill">Access Modifiers</div>
+        <div class="topic-pill">Interfaces</div>
+        <div class="topic-pill">Operator Overloading</div>
+        <div class="topic-pill">Friend Functions</div>
+        <div class="topic-pill">Object Slicing</div>
+      </div>
+
+      <button class="btn-start" id="btn-start">
+        <span>Begin Quiz</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+
+      <p class="welcome-note">Questions sourced from your C++ &amp; Java course materials</p>
+    </div>
+  </div>
+
+  <!-- ===================== QUIZ SCREEN ===================== -->
+  <div id="quiz-screen" class="screen">
+
+    <!-- TOP BAR -->
+    <header class="quiz-header">
+      <div class="header-left">
+        <div class="q-counter">
+          <span id="q-current">1</span>
+          <span class="q-sep">/</span>
+          <span>50</span>
+        </div>
+        <div class="section-label" id="section-label">Constructors &amp; Destructors</div>
+      </div>
+      <div class="header-center">
+        <div class="progress-bar-wrap">
+          <div class="progress-bar" id="progress-bar"></div>
+          <div class="progress-glow" id="progress-glow"></div>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="score-live">
+          <span class="score-icon">◆</span>
+          <span id="live-score">0.00</span>
+        </div>
+        <div class="timer-wrap" id="timer-wrap">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span id="timer-display">90:00</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN QUESTION AREA -->
+    <main class="quiz-main">
+      <div class="question-card" id="question-card">
+
+        <!-- Question meta -->
+        <div class="q-meta">
+          <span class="q-num" id="q-num-label">Q1</span>
+          <span class="q-type-badge" id="q-type-badge">Output Prediction</span>
+          <span class="q-lang-badge" id="q-lang-badge">C++</span>
+        </div>
+
+        <!-- Question text -->
+        <p class="q-text" id="q-text"></p>
+
+        <!-- Code block -->
+        <div class="code-wrap" id="code-wrap">
+          <div class="code-header">
+            <div class="dot-row">
+              <span class="dot red"></span>
+              <span class="dot yellow"></span>
+              <span class="dot green"></span>
+            </div>
+            <span class="code-lang-tag" id="code-lang-tag">C++</span>
+            <button class="copy-btn" id="copy-btn" title="Copy code">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              <span>Copy</span>
+            </button>
+          </div>
+          <pre class="code-block"><code id="code-content"></code></pre>
+        </div>
+
+        <!-- Options -->
+        <div class="options-grid" id="options-grid">
+          <button class="option-btn" data-idx="0">
+            <span class="option-letter">A</span>
+            <span class="option-text" id="opt-a"></span>
+          </button>
+          <button class="option-btn" data-idx="1">
+            <span class="option-letter">B</span>
+            <span class="option-text" id="opt-b"></span>
+          </button>
+          <button class="option-btn" data-idx="2">
+            <span class="option-letter">C</span>
+            <span class="option-text" id="opt-c"></span>
+          </button>
+          <button class="option-btn" data-idx="3">
+            <span class="option-letter">D</span>
+            <span class="option-text" id="opt-d"></span>
+          </button>
+        </div>
+
+        <!-- Explanation panel (shown after answer) -->
+        <div class="explanation-panel" id="explanation-panel">
+          <div class="exp-header">
+            <span class="exp-icon" id="exp-icon">✓</span>
+            <span class="exp-title" id="exp-title">Correct!</span>
+          </div>
+          <p class="exp-text" id="exp-text"></p>
+        </div>
+
+      </div>
+    </main>
+
+    <!-- BOTTOM NAV -->
+    <footer class="quiz-footer">
+      <button class="btn-nav btn-prev" id="btn-prev">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        Prev
+      </button>
+
+      <div class="footer-center">
+        <div class="answered-counter">
+          <span id="answered-count">0</span> answered · <span id="skipped-count">0</span> skipped
+        </div>
+        <button class="btn-skip" id="btn-skip">Skip →</button>
+      </div>
+
+      <button class="btn-nav btn-next" id="btn-next">
+        Next
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+    </footer>
+
+    <!-- Question map drawer -->
+    <button class="map-toggle" id="map-toggle" title="Question Map">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+    </button>
+
+    <div class="question-map" id="question-map">
+      <div class="map-header">
+        <h3>Question Map</h3>
+        <button class="map-close" id="map-close">✕</button>
+      </div>
+      <div class="map-grid" id="map-grid"></div>
+      <button class="btn-finish" id="btn-finish">Submit Quiz</button>
+    </div>
+    <div class="map-overlay" id="map-overlay"></div>
+
+  </div>
+
+  <!-- ===================== RESULTS SCREEN ===================== -->
+  <div id="results-screen" class="screen">
+    <div class="results-inner">
+
+      <div class="results-header">
+        <div class="trophy-icon" id="trophy-icon">🏆</div>
+        <h2 class="results-title" id="results-title">Quiz Complete!</h2>
+        <p class="results-subtitle" id="results-subtitle">Here's how you did</p>
+      </div>
+
+      <div class="score-ring-wrap">
+        <svg class="score-ring" viewBox="0 0 200 200">
+          <circle class="ring-bg" cx="100" cy="100" r="80" />
+          <circle class="ring-fill" id="ring-fill" cx="100" cy="100" r="80" />
+        </svg>
+        <div class="score-center">
+          <div class="final-score" id="final-score">0</div>
+          <div class="score-max">/ 50</div>
+        </div>
+      </div>
+
+      <div class="grade-badge" id="grade-badge">—</div>
+
+      <div class="results-stats">
+        <div class="res-stat correct-stat">
+          <span class="rs-icon">✓</span>
+          <span class="rs-num" id="r-correct">0</span>
+          <span class="rs-label">Correct</span>
+        </div>
+        <div class="res-stat wrong-stat">
+          <span class="rs-icon">✗</span>
+          <span class="rs-num" id="r-wrong">0</span>
+          <span class="rs-label">Wrong</span>
+        </div>
+        <div class="res-stat skip-stat">
+          <span class="rs-icon">—</span>
+          <span class="rs-num" id="r-skip">0</span>
+          <span class="rs-label">Skipped</span>
+        </div>
+        <div class="res-stat time-stat">
+          <span class="rs-icon">⏱</span>
+          <span class="rs-num" id="r-time">—</span>
+          <span class="rs-label">Time Used</span>
+        </div>
+      </div>
+
+      <div class="section-breakdown" id="section-breakdown"></div>
+
+      <div class="results-actions">
+        <button class="btn-review" id="btn-review">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          Review Answers
+        </button>
+        <button class="btn-restart" id="btn-restart">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/></svg>
+          Restart Quiz
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
